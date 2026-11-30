@@ -1,6 +1,6 @@
 {
  "window": [
-  "2021-11",
+  "2021-10",
   "2026-10"
  ],
  "retrieved": "2026-11-29",
@@ -13,6 +13,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -34,6 +35,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -55,6 +57,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -76,6 +79,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -97,6 +101,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -118,6 +123,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -139,6 +145,7 @@
    "publisher": "International Coffee Organization (ICO)",
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
     "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
@@ -290,19 +297,19 @@
   },
   {
    "region": "US regions in current app: Northeast",
-   "reason": "BLS APU0100717311 has 0 of 60 months in window."
+   "reason": "BLS APU0100717311 has 0 of 61 months in window."
   },
   {
    "region": "US regions in current app: Midwest",
-   "reason": "BLS APU0200717311 has 17 of 60 months (stops 2024-10)."
+   "reason": "BLS APU0200717311 has 18 of 61 months (stops 2024-10)."
   },
   {
    "region": "US regions in current app: South",
-   "reason": "BLS APU0300717311 has 41 of 60 months (stops 2025-09)."
+   "reason": "BLS APU0300717311 has 42 of 61 months (stops 2025-09)."
   },
   {
    "region": "US regions in current app: West",
-   "reason": "BLS APU0400717311 has 30 of 60 months (stops 2024-04)."
+   "reason": "BLS APU0400717311 has 30 of 61 months (stops 2024-04)."
   },
   {
    "region": "US regions in current app: Mountain, Southwest, and all 15 cities",
