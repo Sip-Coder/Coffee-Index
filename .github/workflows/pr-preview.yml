@@ -14,7 +14,7 @@ concurrency: pr-preview-${{ github.event.number }}
 jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -27,31 +27,11 @@ jobs:
           cache: npm
 
       - name: Build the preview
+        id: build
         if: github.event.action != 'closed'
         run: |
           npm ci
           npm run build -- --base /Coffee-Index/pr-preview/pr-${{ github.event.number }}/
-
-      - name: Capture review screenshots
-        if: github.event.action != 'closed'
-        env:
-          PR_NUMBER: ${{ github.event.number }}
-        run: |
-          npm install --no-save --package-lock=false playwright@1.58.2
-          npx playwright install --with-deps chromium
-          base="/Coffee-Index/pr-preview/pr-$PR_NUMBER/"
-          npm exec vite preview -- --base "$base" --host 127.0.0.1 --port 4173 --strictPort &
-          url="http://127.0.0.1:4173$base"
-          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 "$url" > /dev/null
-          node scripts/capture-pr-preview.cjs "$url" "$RUNNER_TEMP/preview-screenshots"
-
-      - name: Upload review screenshots
-        if: github.event.action != 'closed'
-        uses: actions/upload-artifact@v4
-        with:
-          name: coffee-tickers-review
-          path: ${{ runner.temp }}/preview-screenshots/*.png
-          if-no-files-found: error
 
       - name: Deploy or remove the preview
         uses: rossjrw/pr-preview-action@v1
@@ -95,3 +75,25 @@ jobs:
           done
           echo "::error::GitHub Pages did not serve the new preview build at $url/"
           exit 1
+
+      - name: Capture review screenshots
+        id: capture
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          base="/Coffee-Index/pr-preview/pr-$PR_NUMBER/"
+          npm exec vite preview -- --base "$base" --host 127.0.0.1 --port 4173 --strictPort &
+          url="http://127.0.0.1:4173$base"
+          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 "$url" > /dev/null
+          node scripts/capture-pr-preview.cjs "$url" "$RUNNER_TEMP/preview-screenshots"
+
+      - name: Upload review screenshots
+        if: ${{ !cancelled() && steps.capture.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coffee-tickers-review
+          path: ${{ runner.temp }}/preview-screenshots/*.png
+          if-no-files-found: error
