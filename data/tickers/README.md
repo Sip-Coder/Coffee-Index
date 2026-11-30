@@ -1,7 +1,7 @@
 # Coffee Tickers dataset
 
 Real monthly coffee price series for the Coffee Index "region as a stock ticker" feature.
-Window: 2021-10 to 2026-10 (61 months, so a true 60-month change is possible; latest month published by every source as of 2026-11-29).
+The initial window is October 2021 through October 2026. The refresh retains observations and extends the window as publishers release new months. Each chart shows up to 60 elapsed months through that ticker's latest observation.
 
 Nothing here is invented or interpolated. If a source skipped a month, the row is missing; the chart must show a gap.
 
@@ -30,8 +30,10 @@ Nothing here is invented or interpolated. If a source skipped a month, the row i
 
 `BRA-AUSD.csv` and `BRA-RUSD.csv` are the CEPEA US$ per 60 kg versions.
 
+The board displays USD-denominated pound prices in dollars per pound. Source data and citations retain the publisher units. The modeled city espresso series are generated separately in `src/modeled-city-data.js` in USD per shot.
+
 ## Regions with no 5-year series
-Viet Nam, Ethiopia, Kenya, Uganda, Indonesia, Central America, Peru and India have no free direct-download national monthly series we could verify; they appear only through their ICO group. The app's existing US regions also lack one: BLS regional ground-coffee prices cover Northeast 0/61, Midwest 18/61, South 42/61, West 31/61 months, and nothing exists for Mountain, Southwest or the 15 cities. The page should say "No 5-year series available" for these rather than filling them.
+Viet Nam, Ethiopia, Kenya, Uganda, Indonesia, Central America, Peru and India have ICO group coverage. In the original October 2021 to October 2026 check, BLS regional ground-coffee prices covered Northeast 0/61, Midwest 18/61, South 42/61 and West 31/61 months. BLS publishes no comparable average for Mountain, Southwest or the city-level espresso tickers.
 
 ## Required citation on the page
 ICO Coffee Market Report (monthly); Federación Nacional de Cafeteros de Colombia; CEPEA/ESALQ-USP; U.S. Bureau of Labor Statistics; World Bank Commodity Price Data (Pink Sheet). Link each to the URLs in `sources.json`.
@@ -43,3 +45,9 @@ ICO Coffee Market Report (monthly); Federación Nacional de Cafeteros de Colombi
 - FNC internal price Oct 2026 2,120,032 COP; FNC ex-dock 358.14 ¢/lb vs ICO Colombian Milds 357.85.
 - ICO CMR Oct 2021 Table 1, Oct-21: Composite 181.57, Colombian Milds 258.87, Robustas 105.24 = ICOX/CMLD/ROBU 2021-10.
 - 5-year change 2021-10 to 2026-10: ICOX +43.9%, CMLD +38.2%, OMLD +39.0%, BNAT +47.3%, ROBU +56.0%, COL +18.8%, COLX +39.3%, BRA-A +29.8%, BRA-R +20.9%, USRT +92.7%, NYKC +38.4%, LDRC +58.3%.
+
+## Weekly refresh
+
+The **Refresh coffee tickers** GitHub Actions workflow runs weekly and supports manual dispatch from the default branch. In the repository's **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests** so the workflow can open or update its data PR. The workflow proposes all changes for review.
+
+Run locally with Python 3.12, Poppler `pdftotext`, and `python -m pip install -r scripts/requirements.txt`, then `python scripts/refresh_tickers.py`. The script uses the ICO Coffee Market Report, the FNC statistics workbook, CEPEA trading-day files, the BLS AP food file, and the World Bank Pink Sheet. It appends published observations from completed months and checks dates, source units, and price ranges. If a provider fetch or validation fails, the PR records it as stale, keeps the last successful retrieval date and prices, and records the failed check in the Actions log. The site reads these statuses from the published dataset.

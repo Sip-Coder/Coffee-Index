@@ -5,34 +5,32 @@ import coverage from "../data/tickers/coverage.json" with { type: "json" };
 export const [windowStart, windowEnd] = coverage.window;
 export const unavailableRegions = metadata.regions_without_5yr_series;
 
-const usCentsPerPound = "US¢/lb";
+const dollarsPerPound = "$/lb";
 const board = [
-  { symbol: "ICOX", name: "ICO Composite", unit: usCentsPerPound },
-  { symbol: "CMLD", name: "Colombian Milds", unit: usCentsPerPound, group: "Colombia, Kenya, Tanzania" },
-  { symbol: "OMLD", name: "Other Milds", unit: usCentsPerPound, group: "e.g. Central America, Mexico, Peru, India" },
-  { symbol: "BNAT", name: "Brazilian Naturals", unit: usCentsPerPound, group: "e.g. Brazil, Ethiopia" },
-  { symbol: "ROBU", name: "Robustas", unit: usCentsPerPound, group: "e.g. Viet Nam, Uganda, Indonesia" },
+  { symbol: "ICOX", name: "ICO Composite", unit: dollarsPerPound, displayScale: 0.01 },
+  { symbol: "CMLD", name: "Colombian Milds", unit: dollarsPerPound, displayScale: 0.01, group: "Colombia, Kenya, Tanzania" },
+  { symbol: "OMLD", name: "Other Milds", unit: dollarsPerPound, displayScale: 0.01, group: "e.g. Central America, Mexico, Peru, India" },
+  { symbol: "BNAT", name: "Brazilian Naturals", unit: dollarsPerPound, displayScale: 0.01, group: "e.g. Brazil, Ethiopia" },
+  { symbol: "ROBU", name: "Robustas", unit: dollarsPerPound, displayScale: 0.01, group: "e.g. Viet Nam, Uganda, Indonesia" },
   { symbol: "COL", name: "Colombia farm-gate", unit: "COP/125 kg dry parchment" },
-  { symbol: "COLX", name: "Colombia Excelso export", unit: usCentsPerPound },
+  { symbol: "COLX", name: "Colombia Excelso export", unit: dollarsPerPound, displayScale: 0.01 },
   { symbol: "BRA-A", name: "Brazil Arabica", unit: "BRL/60 kg bag" },
   { symbol: "BRA-R", name: "Brazil Robusta (conilon)", unit: "BRL/60 kg bag" },
-  { symbol: "USRT", name: "U.S. retail ground coffee", unit: "USD/lb" },
+  { symbol: "USRT", name: "U.S. retail ground coffee", unit: dollarsPerPound },
 ];
 const exchanges = [
-  { symbol: "NYKC", name: "ICE New York Arabica", unit: usCentsPerPound },
-  { symbol: "LDRC", name: "ICE London Robusta", unit: usCentsPerPound },
+  { symbol: "NYKC", name: "ICE New York Arabica", unit: dollarsPerPound, displayScale: 0.01 },
+  { symbol: "LDRC", name: "ICE London Robusta", unit: dollarsPerPound, displayScale: 0.01 },
 ];
 const metadataBySymbol = new Map(metadata.series.map((source) => [source.symbol, source]));
 
 const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
 const monthDate = (number) => `${Math.floor(number / 12)}-${String(number % 12 + 1).padStart(2, "0")}`;
 const firstMonth = monthNumber(windowStart);
-const windowDates = Array.from(
-  { length: monthNumber(windowEnd) - firstMonth + 1 },
-  (_, index) => monthDate(firstMonth + index),
-);
+const lastMonth = monthNumber(windowEnd);
 
-const valueFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const decimalValueFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const wholeValueFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 const percentFormat = new Intl.NumberFormat("en-US", {
   style: "percent",
@@ -41,8 +39,10 @@ const percentFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
 });
 
-export function formatTickerValue(value) {
-  return Number.isFinite(value) ? valueFormat.format(value) : "—";
+export function formatTickerValue(value, ticker) {
+  if (!Number.isFinite(value)) return "—";
+  const formatter = ticker?.currency === "COP" ? wholeValueFormat : decimalValueFormat;
+  return formatter.format(value * (ticker?.displayScale ?? 1));
 }
 
 export function formatTickerMonth(date) {
@@ -70,35 +70,50 @@ function citation(source) {
     unit: source.unit,
     currency: source.currency,
     retrieved: source.retrieved,
+    status: source.status,
+    lastChecked: source.last_checked ?? source.retrieved,
+    error: source.error,
     window: metadata.window,
   };
 }
 
-function makeTicker({ symbol, name, unit, group }) {
+function makeTicker({ symbol, name, unit, group, displayScale = 1 }) {
   const source = metadataBySymbol.get(symbol);
   const values = new Map(series[symbol].map(({ date, value }) => [date, value]));
-  const points = windowDates.map((date) => ({ date, value: values.get(date) ?? null }));
-  const latest = points.findLast(({ value }) => Number.isFinite(value)) ?? null;
-  const change5yBaseDate = latest ? monthDate(monthNumber(latest.date) - 60) : null;
+  const latest = series[symbol].findLast(({ date, value }) => date <= windowEnd && Number.isFinite(value)) ?? null;
+  const baseMonth = latest ? monthNumber(latest.date) - 60 : firstMonth;
+  const change5yBaseDate = latest ? monthDate(baseMonth) : null;
+  const timelineStart = Math.min(firstMonth, baseMonth);
+  const points = Array.from({ length: lastMonth - timelineStart + 1 }, (_, index) => {
+    const date = monthDate(timelineStart + index);
+    return { date, value: values.get(date) ?? null };
+  });
+  const sourceCitation = citation(source);
 
   return {
     symbol,
     name,
     region: group ? `Market group · ${group}` : source.region,
     unit,
+    displayScale,
     currency: source.currency,
-    source: citation(source),
+    source: sourceCitation,
     points,
     latest,
     missingMonths: coverage.summary[symbol].missing,
+    stale: source.status === "stale" || source.status === "error",
+    lastChecked: sourceCitation.lastChecked,
     change5yBaseDate,
     change5y: percentChange(latest?.value, values.get(change5yBaseDate)),
-    windowChange: percentChange(values.get(windowEnd), values.get(windowStart)),
   };
 }
 
 export const boardTickers = board.map(makeTicker);
 export const exchangeTickers = exchanges.map(makeTicker);
+export const dataAsOf = boardTickers.reduce(
+  (date, { latest }) => latest && (!date || latest.date > date) ? latest.date : date,
+  null,
+);
 
 const citations = new Map();
 for (const { symbol, source } of [...boardTickers, ...exchangeTickers]) {

@@ -13,6 +13,14 @@
 }
 
 .ticker-chart__readout {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.ticker-chart__month,
+.ticker-chart__quotes,
+.ticker-chart__quote {
   display: flex;
   min-width: 0;
   align-items: baseline;
@@ -21,15 +29,43 @@
 }
 
 .ticker-chart__readout time {
-  flex-basis: 100%;
   color: var(--ticker-muted);
   font-size: clamp(1rem, 0.92rem + 0.2vw, 1.12rem);
+}
+
+.ticker-chart__quotes {
+  gap: 0.6rem 1.15rem;
+}
+
+.ticker-chart__quote small {
+  flex-basis: 100%;
+}
+
+.ticker-chart__month small,
+.ticker-chart__quote small {
+  color: var(--ticker-soft);
+  font-size: clamp(1rem, 0.95rem + 0.15vw, 1.08rem);
 }
 
 .ticker-chart__readout strong {
   color: var(--ticker-ink);
   font-size: clamp(1.65rem, 1.35rem + 1.15vw, 2.7rem);
   line-height: 1;
+}
+
+.ticker-chart--dual .ticker-chart__readout strong {
+  color: var(--crema);
+  font-size: clamp(1.4rem, 1.17rem + 0.95vw, 2.3rem);
+}
+
+.ticker-chart--dual .ticker-chart__quote--secondary strong {
+  color: var(--ticker-up);
+}
+
+.ticker-chart--dual .ticker-chart__readout strong[data-missing] {
+  color: var(--ticker-soft);
+  font-size: clamp(1rem, 0.95rem + 0.15vw, 1.08rem);
+  line-height: 1.25;
 }
 
 .ticker-chart__readout span {
@@ -101,6 +137,15 @@
   border-top: 2px dashed var(--ticker-up);
 }
 
+.ticker-chart__legend [data-observed-legend]::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.3rem;
+  border: 1px solid var(--crema);
+  border-radius: 50%;
+  background: var(--crema);
+}
+
 .ticker-chart__plot {
   min-width: 0;
   padding: 0.4rem 0.5rem 0;
@@ -119,7 +164,7 @@
 
 .ticker-chart__plot svg text {
   fill: var(--ticker-muted);
-  font-size: clamp(0.69rem, 0.64rem + 0.18vw, 0.81rem);
+  font-size: clamp(0.75rem, 0.69rem + 0.26vw, 0.86rem);
   font-variant-numeric: tabular-nums;
 }
 
@@ -128,6 +173,7 @@
 }
 
 .ticker-chart__price,
+.ticker-chart__secondary-price,
 .ticker-chart__trend {
   fill: none;
   stroke-linecap: round;
@@ -137,6 +183,12 @@
 .ticker-chart__price {
   stroke: var(--crema);
   stroke-width: 2.25;
+}
+
+.ticker-chart__secondary-price {
+  stroke: var(--ticker-up);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
 }
 
 .ticker-chart__trend {
@@ -166,7 +218,18 @@
   stroke-dasharray: 4 4;
 }
 
-.ticker-chart__plot svg [hidden] {
+.ticker-chart__latest[data-secondary="true"],
+.ticker-chart__cursor circle[data-secondary="true"] {
+  fill: none;
+  stroke: var(--ticker-up);
+  stroke-width: 1.7;
+}
+
+.ticker-chart__cursor line[data-secondary="true"] {
+  stroke: var(--ticker-up);
+}
+
+.ticker-chart [hidden] {
   display: none;
 }
 

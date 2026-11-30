@@ -4,7 +4,6 @@ import "./ticker-chart.css";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const RANGE_MONTHS = [12, 36, 60];
 const TREND_MONTHS = 12;
-const axisNumber = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
 function svgElement(tag, attributes, label) {
   const node = document.createElementNS(SVG_NS, tag);
@@ -23,11 +22,11 @@ function linePath(values, x, y) {
   }).join(" ");
 }
 
-function priceScale(values) {
+function priceScale(values, minimumStep) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const width = max - min || Math.abs(max) * 0.1 || 1;
-  const approximateStep = width / 4;
+  const approximateStep = Math.max(width / 4, minimumStep);
   const magnitude = 10 ** Math.floor(Math.log10(approximateStep));
   const step = [1, 2, 5, 10].map((multiple) => multiple * magnitude)
     .find((candidate) => candidate >= approximateStep);
@@ -45,6 +44,13 @@ function movingAverage(points) {
   });
 }
 
+function rangeBounds(points, months, secondaryPoints = []) {
+  const lastValue = ({ value }) => value != null;
+  const end = Math.max(points.findLastIndex(lastValue), secondaryPoints.findLastIndex(lastValue)) + 1;
+  // An elapsed month range includes the observation at both ends.
+  return [Math.max(0, end - months - 1), end];
+}
+
 export function createSparkline(points, direction) {
   const svg = svgElement("svg", {
     class: "ticker-sparkline",
@@ -53,7 +59,7 @@ export function createSparkline(points, direction) {
     "aria-hidden": "true",
     focusable: "false",
   });
-  const values = points.map(({ value }) => value);
+  const values = points.slice(...rangeBounds(points, RANGE_MONTHS.at(-1))).map(({ value }) => value);
   const recorded = values.filter((value) => value != null);
   if (!recorded.length) return svg;
   const min = Math.min(...recorded);
@@ -69,9 +75,22 @@ export function createPriceChart(container, initialTicker) {
   container.innerHTML = `
     <div class="ticker-chart__controls">
       <div class="ticker-chart__readout" aria-live="polite" aria-atomic="true">
-        <time></time>
-        <strong></strong>
-        <span></span>
+        <div class="ticker-chart__month">
+          <time></time>
+          <small data-point-kind hidden></small>
+        </div>
+        <div class="ticker-chart__quotes">
+          <div class="ticker-chart__quote" data-price-quote>
+            <small data-primary-label hidden>Espresso</small>
+            <strong></strong>
+            <span></span>
+          </div>
+          <div class="ticker-chart__quote ticker-chart__quote--secondary" data-price-quote hidden>
+            <small>Drip</small>
+            <strong></strong>
+            <span></span>
+          </div>
+        </div>
       </div>
       <div class="ticker-chart__ranges" role="group" aria-label="Chart range">
         ${RANGE_MONTHS.map((months) => `
@@ -82,25 +101,37 @@ export function createPriceChart(container, initialTicker) {
       </div>
     </div>
     <div class="ticker-chart__legend" role="group" aria-label="Chart legend">
-      <span>Monthly price</span>
-      <span>12-month moving average</span>
+      <span data-series-legend></span>
+      <span data-secondary-legend></span>
+      <span data-observed-legend hidden>Observed shop medians</span>
     </div>
     <div class="ticker-chart__plot" role="group" tabindex="0"></div>
     <p class="ticker-chart__notice" hidden></p>
   `;
 
   const ranges = [...container.querySelectorAll("[data-months]")];
+  const rangeGroup = container.querySelector(".ticker-chart__ranges");
   const dateReadout = container.querySelector("time");
-  const valueReadout = container.querySelector("strong");
-  const unitReadout = container.querySelector(".ticker-chart__readout span");
+  const pointKind = container.querySelector("[data-point-kind]");
+  const primaryLabel = container.querySelector("[data-primary-label]");
+  const quotes = [...container.querySelectorAll("[data-price-quote]")].map((element) => ({
+    element,
+    value: element.querySelector("strong"),
+    unit: element.querySelector("span"),
+  }));
+  const legend = container.querySelector(".ticker-chart__legend");
+  const seriesLegend = container.querySelector("[data-series-legend]");
+  const secondaryLegend = container.querySelector("[data-secondary-legend]");
+  const observedLegend = container.querySelector("[data-observed-legend]");
   const plot = container.querySelector(".ticker-chart__plot");
   const notice = container.querySelector(".ticker-chart__notice");
   const svg = svgElement("svg", { "aria-hidden": "true", focusable: "false" });
   plot.append(svg);
 
   let ticker;
-  let range = 60;
+  let range = RANGE_MONTHS.at(-1);
   let points;
+  let cityDrip;
   let trend;
   let width = 0;
   let currentIndex = null;
@@ -109,11 +140,31 @@ export function createPriceChart(container, initialTicker) {
 
   function inspect(index) {
     currentIndex = index;
-    const point = points[index] ?? ticker.latest;
-    dateReadout.dateTime = point.date;
-    dateReadout.textContent = formatTickerMonth(point.date);
-    valueReadout.textContent = point.value == null ? "No reported price" : formatTickerValue(point.value);
-    unitReadout.textContent = ticker.unit;
+    const position = index ?? points.length - 1;
+    const selected = [points[position], cityDrip[position]];
+    const [espresso, drip] = selected;
+    const date = espresso?.date ?? drip?.date;
+    dateReadout.hidden = !date;
+    dateReadout.dateTime = date ?? "";
+    dateReadout.textContent = date ? formatTickerMonth(date) : "";
+    if (ticker.secondary) {
+      const hasPrice = selected.some((point) => point?.value != null);
+      const observed = selected.some((point) => point?.value != null && point.observed);
+      pointKind.textContent = observed ? "Observed shop medians" : "Modeled estimates";
+      pointKind.hidden = !hasPrice;
+    }
+    [ticker, ticker.secondary].forEach((series, seriesIndex) => {
+      if (!series) return;
+      const quote = quotes[seriesIndex];
+      const point = selected[seriesIndex];
+      const value = point?.displayValue ?? point?.value;
+      const missing = ticker.secondary && series.latest?.value == null ? "No shop sample"
+        : ticker.modeled ? "No modeled estimate" : "No reported price";
+      quote.value.textContent = value == null ? missing : formatTickerValue(value, ticker);
+      quote.value.toggleAttribute("data-missing", value == null);
+      quote.unit.textContent = ticker.unit;
+      quote.unit.hidden = !!ticker.secondary && value == null;
+    });
 
     if (!cursor) return;
     cursor.group.toggleAttribute("hidden", index == null);
@@ -121,24 +172,32 @@ export function createPriceChart(container, initialTicker) {
     const x = geometry.x(index);
     cursor.vertical.setAttribute("x1", x);
     cursor.vertical.setAttribute("x2", x);
-    cursor.dot.toggleAttribute("hidden", point.value == null);
-    cursor.horizontal.toggleAttribute("hidden", point.value == null);
-    if (point.value == null) return;
-    const y = geometry.y(point.value);
-    cursor.dot.setAttribute("cx", x);
-    cursor.dot.setAttribute("cy", y);
-    cursor.horizontal.setAttribute("y1", y);
-    cursor.horizontal.setAttribute("y2", y);
+    cursor.series.forEach(({ dot, horizontal }, seriesIndex) => {
+      const value = selected[seriesIndex]?.value;
+      dot.toggleAttribute("hidden", value == null);
+      horizontal.toggleAttribute("hidden", value == null);
+      if (value == null) return;
+      const y = geometry.y(value);
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      horizontal.setAttribute("y1", y);
+      horizontal.setAttribute("y2", y);
+    });
   }
 
   function draw() {
-    if (!width) return;
+    if (!width || !points.length) return;
     const prices = points.map(({ value }) => value);
-    const ticks = priceScale([...prices, ...trend].filter((value) => value != null));
+    const dripPrices = cityDrip.map(({ value }) => value);
+    const displayIncrement = ticker.currency === "COP" ? 1 : 0.01;
+    const minimumStep = displayIncrement / (ticker.displayScale ?? 1);
+    const values = [...prices, ...dripPrices, ...trend].filter((value) => value != null);
+    const ticks = priceScale(values, minimumStep);
+    const labels = ticks.map((tick) => formatTickerValue(tick, ticker));
     const low = ticks[0];
     const high = ticks.at(-1);
     const height = Math.round(Math.max(224, Math.min(width * 0.5, 380)));
-    const left = Math.max(...ticks.map((tick) => axisNumber.format(tick).length)) * 7.5 + 9;
+    const left = Math.max(...labels.map((label) => label.length)) * 7.5 + 9;
     const top = 12;
     const right = width - 7;
     const bottom = height - 30;
@@ -149,12 +208,12 @@ export function createPriceChart(container, initialTicker) {
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
 
     const contents = document.createDocumentFragment();
-    for (const tick of ticks) {
+    ticks.forEach((tick, index) => {
       contents.append(
         svgElement("line", { class: "ticker-chart__grid", x1: left, x2: right, y1: y(tick), y2: y(tick) }),
-        svgElement("text", { x: left - 7, y: y(tick), "dominant-baseline": "middle", "text-anchor": "end" }, axisNumber.format(tick)),
+        svgElement("text", { x: left - 7, y: y(tick), "dominant-baseline": "middle", "text-anchor": "end" }, labels[index]),
       );
-    }
+    });
 
     const labelCount = width < 420 ? 3 : width < 620 ? 4 : 6;
     for (let label = 0; label < labelCount; label++) {
@@ -167,17 +226,24 @@ export function createPriceChart(container, initialTicker) {
     }
 
     prices.forEach((value, index) => {
-      if (value != null) return;
+      if (value != null || dripPrices[index] != null) return;
       contents.append(svgElement("line", {
         class: "ticker-chart__gap",
         x1: x(index), x2: x(index), y1: top, y2: bottom,
       }));
     });
 
-    contents.append(
-      svgElement("path", { class: "ticker-chart__trend", d: linePath(trend, x, y) }),
-      svgElement("path", { class: "ticker-chart__price", d: linePath(prices, x, y) }),
-    );
+    const history = (series) => series.map(({ value, observed }) => observed ? null : value);
+    if (!ticker.secondary) {
+      contents.append(svgElement("path", { class: "ticker-chart__trend", d: linePath(trend, x, y) }));
+    }
+    contents.append(svgElement("path", { class: "ticker-chart__price", d: linePath(history(points), x, y) }));
+    if (ticker.secondary) {
+      contents.append(svgElement("path", {
+        class: "ticker-chart__secondary-price",
+        d: linePath(history(cityDrip), x, y),
+      }));
+    }
     trend.forEach((value, index) => {
       if (value == null || trend[index - 1] != null || trend[index + 1] != null) return;
       contents.append(svgElement("circle", {
@@ -185,20 +251,28 @@ export function createPriceChart(container, initialTicker) {
       }));
     });
 
-    const latestIndex = points.findIndex(({ date }) => date === ticker.latest.date);
-    if (latestIndex >= 0) {
+    [ticker.latest, ticker.secondary?.latest].forEach((latest, seriesIndex) => {
+      const latestIndex = latest?.value == null ? -1 : points.findIndex(({ date }) => date === latest.date);
+      if (latestIndex < 0) return;
       contents.append(svgElement("circle", {
-        class: "ticker-chart__latest", cx: x(latestIndex), cy: y(ticker.latest.value), r: 3.5,
+        class: "ticker-chart__latest",
+        "data-secondary": seriesIndex === 1,
+        cx: x(latestIndex),
+        cy: y(latest.value),
+        r: seriesIndex === 1 ? 5.5 : latest.observed ? 4.25 : 3.5,
       }));
-    }
+    });
 
     const group = svgElement("g", { class: "ticker-chart__cursor" });
     const vertical = svgElement("line", { y1: top, y2: bottom });
-    const horizontal = svgElement("line", { x1: left, x2: right });
-    const dot = svgElement("circle", { r: 4.5 });
-    group.append(vertical, horizontal, dot);
+    const cursorSeries = [false, ...(ticker.secondary ? [true] : [])].map((secondary) => ({
+      horizontal: svgElement("line", { x1: left, x2: right, "data-secondary": secondary }),
+      dot: svgElement("circle", { r: secondary ? 6 : 4.5, "data-secondary": secondary }),
+    }));
+    group.append(vertical);
+    for (const { horizontal, dot } of cursorSeries) group.append(horizontal, dot);
     contents.append(group);
-    cursor = { group, vertical, horizontal, dot };
+    cursor = { group, vertical, series: cursorSeries };
     svg.replaceChildren(contents);
     inspect(currentIndex);
   }
@@ -212,17 +286,37 @@ export function createPriceChart(container, initialTicker) {
 
   function setRange(months) {
     range = months;
-    points = ticker.points.slice(-range);
-    trend = movingAverage(ticker.points).slice(-range);
+    const dual = !!ticker.secondary;
+    const bounds = rangeBounds(ticker.points, range, ticker.secondary?.points);
+    points = ticker.points.slice(...bounds);
+    cityDrip = ticker.secondary?.points.slice(...bounds) ?? [];
+    trend = dual ? [] : movingAverage(ticker.points).slice(...bounds);
     for (const button of ranges) {
       button.setAttribute("aria-pressed", String(Number(button.dataset.months) === range));
     }
-    const missing = points.filter(({ value }) => value == null).map(({ date }) => formatTickerMonth(date));
-    notice.hidden = !missing.length;
-    notice.textContent = missing.length ? "No reported price for " + missing.join(", ") + "." : "";
+    const missing = points.filter(({ value }, index) => value == null && cityDrip[index]?.value == null)
+      .map(({ date }) => formatTickerMonth(date));
+    const seriesType = dual ? "espresso and drip prices" : ticker.modeled ? "modeled monthly prices" : "monthly prices";
+    const missingPrice = ticker.modeled ? "No modeled estimate for " : "No reported price for ";
+    const noData = !points.length;
+    container.classList.toggle("ticker-chart--dual", dual);
+    primaryLabel.hidden = !dual;
+    quotes[1].element.hidden = !dual;
+    pointKind.hidden = !dual;
+    rangeGroup.hidden = noData;
+    plot.hidden = noData;
+    legend.hidden = noData;
+    seriesLegend.textContent = dual ? "Modeled espresso" : ticker.modeled ? "Monthly estimate" : "Monthly price";
+    seriesLegend.hidden = ticker.latest?.value == null;
+    secondaryLegend.textContent = dual ? "Modeled drip" : "12-month moving average";
+    secondaryLegend.hidden = dual && ticker.secondary.latest?.value == null;
+    observedLegend.hidden = !dual;
+    notice.hidden = !missing.length && !noData;
+    notice.textContent = noData ? "No prices available for this chart."
+      : missing.length ? missingPrice + missing.join(", ") + "." : "";
     plot.setAttribute(
       "aria-label",
-      ticker.symbol + " monthly prices in " + ticker.unit + ". Use arrow keys, Home, and End to inspect prices.",
+      ticker.symbol + " " + seriesType + " in " + ticker.unit + ". Use arrow keys, Home, and End to inspect prices.",
     );
     inspect(null);
     draw();

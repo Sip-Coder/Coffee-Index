@@ -296,24 +296,24 @@
    "reason": "No free direct monthly national series found; covered only by ICO group indicators."
   },
   {
-   "region": "US regions in current app: Northeast",
-   "reason": "BLS APU0100717311 has 0 of 61 months in window."
+   "region": "US regional series: Northeast",
+   "reason": "BLS APU0100717311 has 0 of 61 months from 2021-10 through 2026-10."
   },
   {
-   "region": "US regions in current app: Midwest",
-   "reason": "BLS APU0200717311 has 18 of 61 months (stops 2024-10)."
+   "region": "US regional series: Midwest",
+   "reason": "BLS APU0200717311 has 18 of 61 months in the original coverage check (stops 2024-10)."
   },
   {
-   "region": "US regions in current app: South",
-   "reason": "BLS APU0300717311 has 42 of 61 months (stops 2025-09)."
+   "region": "US regional series: South",
+   "reason": "BLS APU0300717311 has 42 of 61 months in the original coverage check (stops 2025-09)."
   },
   {
-   "region": "US regions in current app: West",
-   "reason": "BLS APU0400717311 has 30 of 61 months (stops 2024-04)."
+   "region": "US regional series: West",
+   "reason": "BLS APU0400717311 has 30 of 61 months in the original coverage check (stops 2024-04)."
   },
   {
-   "region": "US regions in current app: Mountain, Southwest, and all 15 cities",
-   "reason": "BLS publishes no coffee average price at that level; the app's city espresso prices are single point estimates, not series."
+   "region": "US regional series: Mountain, Southwest, and city-level series",
+   "reason": "BLS publishes no comparable average ground coffee price at that geographic level."
   }
  ],
  "notes": [
