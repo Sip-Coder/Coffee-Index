@@ -1,0 +1,324 @@
+{
+ "window": [
+  "2021-10",
+  "2026-10"
+ ],
+ "retrieved": "2026-11-29",
+ "series": [
+  {
+   "symbol": "ICOX",
+   "name": "ICO Composite Indicator Price (I-CIP)",
+   "region": "World benchmark (all origins)",
+   "kind": "regional",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "CMLD",
+   "name": "ICO Colombian Milds group indicator",
+   "region": "Colombian Milds origins (Colombia, Kenya, Tanzania)",
+   "kind": "regional",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "OMLD",
+   "name": "ICO Other Milds group indicator",
+   "region": "Other washed Arabica origins (e.g. Central America, Mexico, Peru, India)",
+   "kind": "regional",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "BNAT",
+   "name": "ICO Brazilian Naturals group indicator",
+   "region": "Natural Arabica origins (e.g. Brazil, Ethiopia)",
+   "kind": "regional",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "ROBU",
+   "name": "ICO Robustas group indicator",
+   "region": "Robusta origins (e.g. Viet Nam, Uganda, Indonesia)",
+   "kind": "regional",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "NYKC",
+   "name": "ICE New York Arabica futures, avg of 2nd and 3rd positions (as published by ICO)",
+   "region": "Exchange reference",
+   "kind": "reference",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "LDRC",
+   "name": "ICE London Robusta futures, avg of 2nd and 3rd positions (as published by ICO, converted by ICO to US cents/lb)",
+   "region": "Exchange reference",
+   "kind": "reference",
+   "publisher": "International Coffee Organization (ICO)",
+   "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
+   "urls": [
+    "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
+    "https://ico.org/documents/cy2022-23/cmr-1022-e.pdf (rows 2021-11..2022-10)",
+    "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
+    "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
+    "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+   ],
+   "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
+   "unit": "US cents per lb",
+   "currency": "USD",
+   "frequency": "monthly (average of daily)",
+   "retrieved": "2026-11-29",
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+  },
+  {
+   "symbol": "WBARA",
+   "name": "World Bank Pink Sheet: Coffee, Arabica (ICO other milds indicator)",
+   "region": "Benchmark cross-check (same basis as OMLD)",
+   "kind": "reference",
+   "publisher": "World Bank Commodity Price Data (Pink Sheet)",
+   "urls": [
+    "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+   ],
+   "landing": "https://www.worldbank.org/en/research/commodity-markets",
+   "unit": "USD per kg",
+   "currency": "USD",
+   "frequency": "monthly",
+   "retrieved": "2026-11-29",
+   "transform": "sheet 'Monthly Prices', column 'Coffee, Arabica'; file updated 2026-11-03"
+  },
+  {
+   "symbol": "WBROB",
+   "name": "World Bank Pink Sheet: Coffee, Robusta (ICO robustas indicator)",
+   "region": "Benchmark cross-check (same basis as ROBU)",
+   "kind": "reference",
+   "publisher": "World Bank Commodity Price Data (Pink Sheet)",
+   "urls": [
+    "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+   ],
+   "landing": "https://www.worldbank.org/en/research/commodity-markets",
+   "unit": "USD per kg",
+   "currency": "USD",
+   "frequency": "monthly",
+   "retrieved": "2026-11-29",
+   "transform": "sheet 'Monthly Prices', column 'Coffee, Robusta'"
+  },
+  {
+   "symbol": "COL",
+   "name": "Colombia internal reference purchase price (FNC)",
+   "region": "Colombia (national, farm-gate)",
+   "kind": "national",
+   "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
+   "urls": [
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
+   ],
+   "landing": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
+   "unit": "Colombian pesos per 125 kg carga of dry parchment coffee",
+   "currency": "COP",
+   "frequency": "monthly average",
+   "retrieved": "2026-11-29",
+   "transform": "sheet '2. Precio Interno Mensual', unchanged"
+  },
+  {
+   "symbol": "COLX",
+   "name": "Colombia external ex-dock price, Excelso (FNC)",
+   "region": "Colombia (export)",
+   "kind": "national",
+   "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
+   "urls": [
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
+   ],
+   "landing": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
+   "unit": "US cents per lb (453.6 g) Excelso",
+   "currency": "USD",
+   "frequency": "monthly average",
+   "retrieved": "2026-11-29",
+   "transform": "sheet '3. Precio Ex_Dock Mensual', unchanged"
+  },
+  {
+   "symbol": "BRA-A",
+   "name": "CEPEA/ESALQ Arabica coffee indicator",
+   "region": "Brazil (national, Arabica)",
+   "kind": "national",
+   "publisher": "CEPEA/ESALQ, University of São Paulo",
+   "urls": [
+    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=23"
+   ],
+   "landing": "https://www.cepea.org.br/br/indicador/cafe.aspx",
+   "unit": "BRL per 60 kg bag",
+   "currency": "BRL",
+   "frequency": "monthly mean of published daily values (computed by us)",
+   "companion_file": "BRA-AUSD.csv (US$ per 60 kg bag, same method)",
+   "retrieved": "2026-11-29",
+   "transform": "arithmetic mean of all daily 'À vista R$' values in each calendar month; trading-day counts in coverage.json"
+  },
+  {
+   "symbol": "BRA-R",
+   "name": "CEPEA/ESALQ Robusta (conilon) coffee indicator",
+   "region": "Brazil (national, Robusta/conilon)",
+   "kind": "national",
+   "publisher": "CEPEA/ESALQ, University of São Paulo",
+   "urls": [
+    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=24"
+   ],
+   "landing": "https://www.cepea.org.br/br/indicador/cafe.aspx",
+   "unit": "BRL per 60 kg bag",
+   "currency": "BRL",
+   "frequency": "monthly mean of published daily values (computed by us)",
+   "companion_file": "BRA-RUSD.csv (US$ per 60 kg bag, same method)",
+   "retrieved": "2026-11-29",
+   "transform": "arithmetic mean of daily 'À vista R$' values per calendar month"
+  },
+  {
+   "symbol": "USRT",
+   "name": "US average retail price, coffee 100% ground roast, all sizes (BLS series APU0000717311)",
+   "region": "United States (consumer, U.S. city average)",
+   "kind": "consumer",
+   "publisher": "U.S. Bureau of Labor Statistics, CPI Average Price Data",
+   "urls": [
+    "https://download.bls.gov/pub/time.series/ap/ap.data.3.Food"
+   ],
+   "landing": "https://data.bls.gov/timeseries/APU0000717311",
+   "unit": "USD per lb (453.6 g)",
+   "currency": "USD",
+   "frequency": "monthly",
+   "retrieved": "2026-11-29",
+   "transform": "unchanged; 2025-10 not published by BLS (left as a gap, not filled)"
+  }
+ ],
+ "regions_without_5yr_series": [
+  {
+   "region": "Viet Nam (national)",
+   "reason": "No free, directly downloadable official monthly price series found. Covered only via ROBU group indicator."
+  },
+  {
+   "region": "Ethiopia (ECX)",
+   "reason": "ECX prices not offered as a free direct download. Covered only via BNAT group indicator."
+  },
+  {
+   "region": "Kenya (NCE auction)",
+   "reason": "Auction results published as PDFs/notices, no 5-year downloadable series. Covered only via CMLD group indicator."
+  },
+  {
+   "region": "Uganda (UCDA)",
+   "reason": "Monthly reports are PDFs; no tidy 5-year download found. Covered only via ROBU."
+  },
+  {
+   "region": "Indonesia, Central America, Peru, India (national)",
+   "reason": "No free direct monthly national series found; covered only by ICO group indicators."
+  },
+  {
+   "region": "US regional series: Northeast",
+   "reason": "BLS APU0100717311 has 0 of 61 months from 2021-10 through 2026-10."
+  },
+  {
+   "region": "US regional series: Midwest",
+   "reason": "BLS APU0200717311 has 18 of 61 months in the original coverage check (stops 2024-10)."
+  },
+  {
+   "region": "US regional series: South",
+   "reason": "BLS APU0300717311 has 42 of 61 months in the original coverage check (stops 2025-09)."
+  },
+  {
+   "region": "US regional series: West",
+   "reason": "BLS APU0400717311 has 30 of 61 months in the original coverage check (stops 2024-04)."
+  },
+  {
+   "region": "US regional series: Mountain, Southwest, and city-level series",
+   "reason": "BLS publishes no comparable average ground coffee price at that geographic level."
+  }
+ ],
+ "notes": [
+  "No value is interpolated or invented; gaps stay empty.",
+  "WBARA/WBROB duplicate the ICO OMLD/ROBU basis and are for cross-checking, not separate tickers.",
+  "ICO group indicators are market-group prices, not single-country prices; label them that way."
+ ]
+}
