@@ -1,4 +1,5 @@
 import "./styles.css";
+import { mountCoffeeTickers } from "./coffee-tickers.js";
 
 const nationalAverage = 3.5;
 const dripBenchmark = 3.69;
@@ -162,7 +163,8 @@ const app = document.querySelector("#app");
 
 app.innerHTML = `
   <main class="site-shell">
-    <section class="hero" aria-labelledby="hero-title">
+    <div id="coffee-tickers"></div>
+    <section class="hero" id="espresso-index" aria-labelledby="hero-title">
       <div class="hero__copy">
         <p class="eyebrow">Coffee Index / United States</p>
         <h1 id="hero-title">What a solo espresso costs across the country.</h1>
@@ -292,6 +294,8 @@ app.innerHTML = `
     </section>
   </main>
 `;
+
+mountCoffeeTickers(document.querySelector("#coffee-tickers"));
 
 const marketList = document.querySelector("#market-list");
 const searchInput = document.querySelector("#market-search");
