@@ -11,6 +11,7 @@
    "region": "World benchmark (all origins)",
    "kind": "regional",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -36,6 +37,7 @@
    "region": "Colombian Milds origins (Colombia, Kenya, Tanzania)",
    "kind": "regional",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -61,6 +63,7 @@
    "region": "Other washed Arabica origins (e.g. Central America, Mexico, Peru, India)",
    "kind": "regional",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -86,6 +89,7 @@
    "region": "Natural Arabica origins (e.g. Brazil, Ethiopia)",
    "kind": "regional",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -111,6 +115,7 @@
    "region": "Robusta origins (e.g. Viet Nam, Uganda, Indonesia)",
    "kind": "regional",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -136,6 +141,7 @@
    "region": "Exchange reference",
    "kind": "reference",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -161,6 +167,7 @@
    "region": "Exchange reference",
    "kind": "reference",
    "publisher": "International Coffee Organization (ICO)",
+   "expected_lag_months": 2,
    "dataset": "Coffee Market Report, Table 1: ICO daily indicator prices and futures prices, monthly averages",
    "urls": [
     "https://ico.org/documents/cy2021-22/cmr-1021-e.pdf (row 2021-10)",
@@ -186,6 +193,7 @@
    "region": "Benchmark cross-check (same basis as OMLD)",
    "kind": "reference",
    "publisher": "World Bank Commodity Price Data (Pink Sheet)",
+   "expected_lag_months": 2,
    "urls": [
     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
    ],
@@ -204,6 +212,7 @@
    "region": "Benchmark cross-check (same basis as ROBU)",
    "kind": "reference",
    "publisher": "World Bank Commodity Price Data (Pink Sheet)",
+   "expected_lag_months": 2,
    "urls": [
     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
    ],
@@ -222,6 +231,7 @@
    "region": "Colombia (national, farm-gate)",
    "kind": "national",
    "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
+   "expected_lag_months": 2,
    "urls": [
     "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
    ],
@@ -240,6 +250,7 @@
    "region": "Colombia (export)",
    "kind": "national",
    "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
+   "expected_lag_months": 2,
    "urls": [
     "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
    ],
@@ -258,6 +269,7 @@
    "region": "Brazil (national, Arabica)",
    "kind": "national",
    "publisher": "CEPEA/ESALQ, University of São Paulo",
+   "expected_lag_months": 1,
    "urls": [
     "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=23"
    ],
@@ -278,6 +290,7 @@
    "region": "Brazil (national, Robusta/conilon)",
    "kind": "national",
    "publisher": "CEPEA/ESALQ, University of São Paulo",
+   "expected_lag_months": 1,
    "urls": [
     "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=24"
    ],
@@ -298,6 +311,7 @@
    "region": "United States (consumer, U.S. city average)",
    "kind": "consumer",
    "publisher": "U.S. Bureau of Labor Statistics, CPI Average Price Data",
+   "expected_lag_months": 2,
    "urls": [
     "https://download.bls.gov/pub/time.series/ap/ap.data.3.Food"
    ],

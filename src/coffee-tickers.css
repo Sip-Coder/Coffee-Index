@@ -547,6 +547,9 @@
 
 .tickers__city-board tbody tr { background: var(--ticker-inset); }
 
+.tickers__detail-head .tickers__menu-date { margin-top: 5px; }
+.tickers__menu-date time { white-space: nowrap; }
+
 .tickers__drip-quote,
 .tickers__low-sample {
   display: block;

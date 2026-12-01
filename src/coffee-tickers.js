@@ -1,6 +1,7 @@
 import "./coffee-tickers.css";
 import { createPriceChart, createSparkline } from "./ticker-chart.js";
-import { cityShopDownloads, modeledCitySources, modeledCityTickers } from "./modeled-city-data.js";
+import { menuFreshnessDays } from "./freshness.js";
+import { cityShopDownloads, lastCityMenuCollection, modeledCitySources, modeledCityTickers } from "./modeled-city-data.js";
 import {
   boardTickers,
   dataAsOf,
@@ -54,7 +55,14 @@ function changeLabel(change) {
 }
 
 function staleLabel(ticker) {
-  return ticker.stale ? '<span class="tickers__stale">Stale data</span>' : "";
+  return ticker.stale
+    ? `<span class="tickers__stale">${ticker.modeled ? "Stale menu prices" : "Stale data"}</span>`
+    : "";
+}
+
+function dateLabel(date) {
+  const value = escapeHtml(date);
+  return `<time datetime="${value}">${value}</time>`;
 }
 
 function shopLinks(shops) {
@@ -83,7 +91,9 @@ function tickerRow(ticker, detailId) {
         <strong class="tickers__number">${formatValue(headlinePrice(ticker), ticker)}</strong>
         <span class="tickers__meta">${ticker.modeled ? "Espresso · " : ""}${escapeHtml(ticker.unit)}</span>
         ${ticker.modeled ? `<span class="tickers__drip-quote">Drip ${formatValue(ticker.secondary.latestDisplayValue, ticker)} ${escapeHtml(ticker.unit)}</span>` : ""}
-        <time class="tickers__meta" datetime="${ticker.latest.date}">${formatMonth(ticker.latest.date)}</time>
+        ${ticker.modeled
+          ? `<span class="tickers__meta tickers__menu-date">Menu prices collected ${dateLabel(ticker.snapshotDate)}</span>`
+          : `<time class="tickers__meta" datetime="${ticker.latest.date}">${formatMonth(ticker.latest.date)}</time>`}
         ${staleLabel(ticker)}
       </td>
       ${ticker.modeled ? "" : `<td role="cell" class="tickers__moves">
@@ -104,7 +114,9 @@ function sourceItem(source) {
       <p>${escapeHtml(source.dataset)}</p>
       <p class="tickers__meta">${escapeHtml(source.unit)} · ${escapeHtml(source.currency)} ·
         Retrieved <time datetime="${source.retrieved}">${escapeHtml(source.retrieved)}</time></p>
-      ${source.status === "stale" ? `<p class="tickers__stale">Stale data · Last checked ${escapeHtml(source.lastChecked)}</p>` : ""}
+      ${["stale", "error"].includes(source.status)
+        ? `<p class="tickers__meta">Last refresh check failed${source.lastChecked ? ` on ${dateLabel(source.lastChecked)}` : ""}: ${escapeHtml(source.publisher)}</p>`
+        : ""}
       <div class="tickers__source-links">
         ${link(source.url, "Publisher page")}
         ${source.links.map(({ url, label }) => link(url, label)).join("")}
@@ -119,6 +131,7 @@ function renderCitySources() {
   return `
     <section class="tickers__city-sources" aria-labelledby="city-shop-sources-title">
       <h3 id="city-shop-sources-title">City shop menus</h3>
+      <p class="tickers__meta">City menu prices are collected manually; last collected ${dateLabel(lastCityMenuCollection)}.</p>
       <ul class="tickers__source-grid" role="list">
         ${cities.map((ticker) => `
           <li class="tickers__city-source">
@@ -159,9 +172,10 @@ function renderTerminal(id, title, rows, exchange = []) {
           ${city ? '<span class="tickers__modeled">Modeled estimate</span>' : ""}
           <h3 class="tickers__detail-name" id="${id}-name" tabindex="-1"></h3>
           <p class="tickers__region" data-detail-region></p>
+          ${city ? '<p class="tickers__meta tickers__menu-date">Menu prices collected <time data-detail-menu-date></time></p>' : ""}
         </div>
         <div data-price-chart></div>
-        <p class="tickers__stale" data-detail-stale hidden>Stale data · Last reported price shown</p>
+        <p class="tickers__stale" data-detail-stale hidden>${city ? "Stale menu prices" : "Stale data · Last reported price shown"}</p>
         <p class="tickers__chart-source">${city ? "Index used in model" : "Source"}
           <a data-chart-source target="_blank" rel="noreferrer"></a></p>
         ${city ? `<details class="tickers__shop-sources">
@@ -276,6 +290,7 @@ export function mountCoffeeTickers(root) {
           <p>Earlier points scale each menu median by the BLS retail coffee price for that month divided by
             the latest BLS price available for the collection month. Cafe prices stay in dollars per cup, and
             missing months in the BLS series stay blank.</p>
+          <p>Menu prices are marked stale when the collection date is more than ${menuFreshnessDays} days old.</p>
           <div class="tickers__city-downloads">
             <a href="${escapeHtml(cityShopDownloads.shops)}" download="shops.csv">Download shop prices (CSV)</a>
             <a href="${escapeHtml(cityShopDownloads.summary)}" download="city-summary.csv">City summary (CSV)</a>
@@ -348,6 +363,7 @@ function connectTerminal(terminal, tickers, tape) {
   const detailHeading = detail.querySelector(".tickers__detail-name");
   const detailSymbol = detail.querySelector("[data-detail-symbol]");
   const detailRegion = detail.querySelector("[data-detail-region]");
+  const menuDate = detail.querySelector("[data-detail-menu-date]");
   const detailStale = detail.querySelector("[data-detail-stale]");
   const chartSource = detail.querySelector("[data-chart-source]");
   const shopSources = detail.querySelector("[data-shop-sources]");
@@ -365,7 +381,7 @@ function connectTerminal(terminal, tickers, tape) {
     detailHeading.textContent = ticker.name;
     detailRegion.textContent = ticker.region;
     detailStale.hidden = !ticker.stale;
-    if (ticker.modeled) detailStale.textContent = "BLS index stale · History uses the last available BLS data";
+    if (menuDate) menuDate.textContent = menuDate.dateTime = ticker.snapshotDate;
     chartSource.textContent = ticker.source.publisher;
     chartSource.href = ticker.source.url;
     if (shopSources) {

@@ -5,6 +5,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from io import BytesIO
+import os
 from pathlib import PurePosixPath
 import re
 from unicodedata import combining, normalize
@@ -30,10 +31,10 @@ MISSING = {"", "-", "--", "—", "…", "n/a", "nd", "n.d.", "#n/a"}
 MAX_DOWNLOAD_BYTES = 32 * 1024 * 1024
 
 
-def download(url):
+def download(url, *, user_agent="Coffee-Index/1.0 monthly public data refresh"):
     if urlsplit(url).scheme != "https":
         raise ValueError("Publisher URL must use HTTPS")
-    request = Request(url, headers={"User-Agent": "Coffee-Index/1.0 monthly public data refresh"})
+    request = Request(url, headers={"User-Agent": user_agent})
     with urlopen(request, timeout=30) as response:
         content = response.read(MAX_DOWNLOAD_BYTES + 1)
     if len(content) > MAX_DOWNLOAD_BYTES:
@@ -260,7 +261,8 @@ def _cepea_tables(content):
     if content.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
         import xlrd
 
-        workbook = xlrd.open_workbook(file_contents=content)
+        # CEPEA's legacy XLS export can reuse an OLE sector in its allocation table.
+        workbook = xlrd.open_workbook(file_contents=content, ignore_workbook_corruption=True)
         return [
             [
                 [xlrd.xldate_as_datetime(cell.value, workbook.datemode) if cell.ctype == xlrd.XL_CELL_DATE
@@ -378,7 +380,13 @@ def parse_bls_food(content):
 def fetch_bls(sources, latest, as_of):
     if BLS_SERIES not in sources["USRT"]["name"] or not sources["USRT"]["unit"].startswith("USD per lb"):
         raise ValueError("USRT metadata no longer identifies the BLS dollars-per-pound national series")
+    contact = os.environ.get("BLS_CONTACT_EMAIL", "").strip()
+    if not contact:
+        raise ValueError("Set BLS_CONTACT_EMAIL to a monitored contact email for BLS requests")
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+", contact):
+        raise ValueError("BLS_CONTACT_EMAIL must contain one contact email address")
     url = sources["USRT"]["urls"][0].split()[0]
-    observations = parse_bls_food(download(url))
+    user_agent = f"Coffee-Index/1.0 (+https://github.com/Sip-Coder/Coffee-Index; {contact})"
+    observations = parse_bls_food(download(url, user_agent=user_agent))
     require_history("USRT", observations, latest.get("USRT"))
     return {"observations": {"USRT": new_months(observations, latest.get("USRT"), as_of)}}

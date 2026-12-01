@@ -35,6 +35,8 @@ jobs:
 
       - name: Refresh sourced monthly data
         id: data
+        env:
+          BLS_CONTACT_EMAIL: ${{ vars.BLS_CONTACT_EMAIL }}
         run: |
           python scripts/refresh_tickers.py
           if [[ -n "$(git status --porcelain -- data/tickers/)" ]]; then
@@ -75,8 +77,9 @@ jobs:
           }
 
           if publish_review_branch; then
-            printf '[Review changes and open a pull request](%s/%s/compare/%s...%s?expand=1)\n' \
-              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BASE_BRANCH" "$REVIEW_BRANCH" >> "$GITHUB_STEP_SUMMARY"
+            compare_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$REVIEW_BRANCH?expand=1"
+            printf 'Review the pushed branch and open a pull request at %s\n' "$compare_url"
+            printf '[Review changes and open a pull request](%s)\n' "$compare_url" >> "$GITHUB_STEP_SUMMARY"
           else
             git format-patch -1 --stdout > "$RUNNER_TEMP/coffee-tickers-refresh.patch"
             echo 'patch=true' >> "$GITHUB_OUTPUT"

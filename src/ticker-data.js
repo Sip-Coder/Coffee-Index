@@ -1,6 +1,7 @@
 import series from "../data/tickers/series.json" with { type: "json" };
 import metadata from "../data/tickers/sources.json" with { type: "json" };
 import coverage from "../data/tickers/coverage.json" with { type: "json" };
+import { isSeriesStale, monthNumber } from "./freshness.js";
 
 export const [windowStart, windowEnd] = coverage.window;
 export const unavailableRegions = metadata.regions_without_5yr_series;
@@ -24,7 +25,6 @@ const exchanges = [
 ];
 const metadataBySymbol = new Map(metadata.series.map((source) => [source.symbol, source]));
 
-const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
 const monthDate = (number) => `${Math.floor(number / 12)}-${String(number % 12 + 1).padStart(2, "0")}`;
 const firstMonth = monthNumber(windowStart);
 const lastMonth = monthNumber(windowEnd);
@@ -71,7 +71,7 @@ function citation(source) {
     currency: source.currency,
     retrieved: source.retrieved,
     status: source.status,
-    lastChecked: source.last_checked ?? source.retrieved,
+    lastChecked: source.last_checked,
     error: source.error,
     window: metadata.window,
   };
@@ -101,8 +101,7 @@ function makeTicker({ symbol, name, unit, group, displayScale = 1 }) {
     points,
     latest,
     missingMonths: coverage.summary[symbol].missing,
-    stale: source.status === "stale" || source.status === "error",
-    lastChecked: sourceCitation.lastChecked,
+    stale: isSeriesStale(latest?.date, source.expected_lag_months),
     change5yBaseDate,
     change5y: percentChange(latest?.value, values.get(change5yBaseDate)),
   };
