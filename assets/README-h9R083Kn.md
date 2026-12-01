@@ -2,6 +2,8 @@
 
 Prep data for the Coffee Index page (Sip-Coder/Coffee-Index).
 
+City menu prices are collected manually; last collected 2026-11-30.
+
 This folder holds only `shops.csv`, `city-summary.csv` and this README. The working files, re-fetch check files, `overflow.tsv` and helper scripts mentioned below were kept in the prep workspace and are not in this repo.
 
 ## Files
