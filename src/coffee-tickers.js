@@ -44,6 +44,12 @@ function staleLabel(ticker) {
   return ticker.stale ? '<span class="tickers__stale">Stale data</span>' : "";
 }
 
+function shopLinks(shops) {
+  return shops.map(({ url, name, includedInStats }) => `
+    <li>${link(url, name)}${includedInStats ? "" : '<span class="tickers__meta">Excluded from medians</span>'}</li>
+  `).join("");
+}
+
 function tickerRow(ticker, detailId) {
   return `
     <tr role="row" data-board-symbol="${ticker.symbol}">
@@ -67,11 +73,11 @@ function tickerRow(ticker, detailId) {
         <time class="tickers__meta" datetime="${ticker.latest.date}">${formatMonth(ticker.latest.date)}</time>
         ${staleLabel(ticker)}
       </td>
-      <td role="cell" class="tickers__moves">
+      ${ticker.modeled ? "" : `<td role="cell" class="tickers__moves">
         <span class="tickers__move tickers__${direction(ticker.change5y)}">
           <span class="tickers__mobile-label">5Y </span>${changeLabel(ticker.change5y)}
         </span>
-      </td>
+      </td>`}
       <td role="cell" class="tickers__spark" data-spark="${ticker.symbol}"></td>
     </tr>
   `;
@@ -91,6 +97,27 @@ function sourceItem(source) {
         ${source.links.map(({ url, label }) => link(url, label)).join("")}
       </div>
     </li>
+  `;
+}
+
+function renderCitySources() {
+  const cities = [...modeledCityTickers].sort((first, second) =>
+    first.name.localeCompare(second.name, "en-US") || first.state.localeCompare(second.state, "en-US"));
+
+  return `
+    <section class="tickers__city-sources" aria-labelledby="city-shop-sources-title">
+      <h3 id="city-shop-sources-title">City shop menus</h3>
+      <ul class="tickers__source-grid" role="list">
+        ${cities.map((ticker) => `
+          <li class="tickers__city-source">
+            <details>
+              <summary>${escapeHtml(ticker.name)}, ${ticker.state}</summary>
+              <ul class="tickers__city-source-list">${shopLinks(ticker.allShopSources)}</ul>
+            </details>
+          </li>
+        `).join("")}
+      </ul>
+    </section>
   `;
 }
 
@@ -123,8 +150,8 @@ function renderTerminal(id, title, rows, exchange = []) {
             <tr role="row">
               <th scope="col" role="columnheader">Symbol</th>
               <th scope="col" role="columnheader">Latest</th>
-              <th scope="col" role="columnheader">5Y change</th>
-              <th scope="col" role="columnheader">Trend</th>
+              ${city ? "" : '<th scope="col" role="columnheader">5Y change</th>'}
+              <th scope="col" role="columnheader">${city ? "Modeled trend" : "Trend"}</th>
             </tr>
           </thead>
           <tbody role="rowgroup">${rows.map((ticker) => tickerRow(ticker, detailId)).join("")}</tbody>
@@ -207,6 +234,7 @@ export function mountCoffeeTickers(root) {
       <details class="tickers__panel tickers__sources" id="ticker-sources" open>
         <summary>Sources</summary>
         <ul class="tickers__source-grid" role="list">${sourceEntries.map(sourceItem).join("")}</ul>
+        ${renderCitySources()}
       </details>
 
       <section class="tickers__cities" id="modeled-cities" aria-labelledby="modeled-cities-title">
@@ -227,7 +255,7 @@ export function mountCoffeeTickers(root) {
         ${renderTerminal("city-board", "City cafe prices", modeledCityTickers)}
         <section class="tickers__panel tickers__sources" aria-labelledby="city-context-title">
           <h3 id="city-context-title">Cafe price references</h3>
-          <p>Each city’s shop menus are linked in its chart panel. These additional references provide broader cafe price context.</p>
+          <p>These references provide broader cafe price context.</p>
           <ul class="tickers__source-grid" role="list">
             ${modeledCitySources.map((source) => `<li class="tickers__source"><h4>${escapeHtml(source.publisher)}</h4>
               <p>${link(source.url, source.dataset)}</p></li>`).join("")}
@@ -269,7 +297,7 @@ function connectTerminal(terminal, tickers, tape) {
     chartSource.href = ticker.source.url;
     if (shopSources) {
       shopCount.textContent = `(${ticker.shopCount})`;
-      shopSources.innerHTML = ticker.shopSources.map(({ url, name }) => `<li>${link(url, name)}</li>`).join("");
+      shopSources.innerHTML = shopLinks(ticker.shopSources);
     }
     if (selected) chart.update(ticker);
     selected = ticker;

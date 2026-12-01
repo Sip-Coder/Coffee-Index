@@ -449,6 +449,37 @@
   font-size: .82em;
 }
 
+.tickers__city-sources {
+  margin-top: clamp(16px, 2.5vw, 30px);
+}
+
+.tickers__city-sources .tickers__source-grid {
+  align-items: start;
+}
+
+.tickers__city-source details {
+  padding: 0 12px;
+  border: 1px solid var(--ticker-line);
+  border-radius: 9px;
+  background: var(--ticker-inset);
+  overflow-wrap: anywhere;
+}
+
+.tickers__city-source summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--ticker-soft);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.tickers__city-source-list {
+  margin: 0 0 12px;
+  padding-left: 1.15em;
+}
+
+.tickers__city-source-list li + li { margin-top: 5px; }
+
 .tickers__cities {
   margin-top: clamp(26px, 4vw, 54px);
   padding-top: clamp(18px, 2.5vw, 34px);
@@ -604,6 +635,7 @@
   .tickers__move { font-size: max(.75rem, .9em); }
   .tickers__mobile-label { position: static; clip-path: none; }
   .tickers__spark { width: 66px; justify-self: end; }
+  .tickers__city-board .tickers__spark { grid-column: 2; }
 
   .tickers__exchange {
     display: block;

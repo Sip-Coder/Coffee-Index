@@ -53,7 +53,6 @@ function parseCsv(csv) {
 const priceValue = (value) => value === "" ? null : Number(value);
 const shopsByCity = new Map();
 for (const row of parseCsv(shopsCsv)) {
-  if (row.in_stats !== "yes") continue;
   const city = cityKey(row);
   if (!shopsByCity.has(city)) shopsByCity.set(city, []);
   shopsByCity.get(city).push({
@@ -66,6 +65,7 @@ for (const row of parseCsv(shopsCsv)) {
     retrieved: row.retrieved,
     chainFlag: row.chain_flag,
     notes: row.notes,
+    includedInStats: row.in_stats === "yes",
   });
 }
 
@@ -90,7 +90,6 @@ function buildDrink(summary, drink, shops, date, factors) {
     value: price === null || factor === null ? null : factor * price,
   }));
   const latest = { date, value: price, displayValue, observed: true };
-  const base = points[0].value;
   points.push(latest);
   return {
     anchor: { price, shopSources },
@@ -98,13 +97,13 @@ function buildDrink(summary, drink, shops, date, factors) {
     latestDisplayValue: displayValue,
     points,
     sampleSize,
-    change5y: base > 0 && price !== null ? (price / base - 1) * 100 : null,
   };
 }
 
 export const modeledCityTickers = parseCsv(summaryCsv).map((summary) => {
   const { city, state } = summary;
-  const shopSources = shopsByCity.get(cityKey(summary)) ?? [];
+  const allShopSources = shopsByCity.get(cityKey(summary)) ?? [];
+  const shopSources = allShopSources.filter(({ includedInStats }) => includedInStats);
   const shopCount = new Set(shopSources.map(({ name }) => name)).size;
   if (shopCount !== Number(summary.shops_verified) || shopCount !== shopSources.length || shopCount === 0) {
     throw new Error(`City shop records disagree with the summary for ${cityKey(summary)}.`);
@@ -135,10 +134,10 @@ export const modeledCityTickers = parseCsv(summaryCsv).map((summary) => {
     secondary: drip,
     shopCount,
     shopSources,
+    allShopSources,
     lowSample: shopCount < 5,
     snapshotDate,
     proxyAnchorDate: proxy?.date,
-    change5yBaseDate: monthDate(baseMonth),
     missingMonths: factors.filter(({ factor }) => factor === null).map(({ date }) => date),
     stale: retail.stale,
     lastChecked: retail.lastChecked,

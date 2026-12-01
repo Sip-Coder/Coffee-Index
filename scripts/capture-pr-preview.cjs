@@ -42,6 +42,11 @@ async function capture() {
     await checkWidth(frame, 320);
     await frame.locator('.tickers__tape [data-symbol="USRT"]').click();
     await frame.getByText('No reported price for Oct 2025.').waitFor();
+    const shopDirectory = frame.getByRole('region', { name: 'City shop menus' });
+    await shopDirectory.getByText('Anchorage, AK', { exact: true }).click();
+    await shopDirectory.getByRole('link', { name: 'City Grind Cafe' }).waitFor();
+    await checkWidth(frame, 320);
+    await shopDirectory.evaluate((element) => element.scrollIntoView());
     await embedded.screenshot({ path: `${output}/coffee-tickers-iframe-320.png` });
   } finally {
     await browser.close();
