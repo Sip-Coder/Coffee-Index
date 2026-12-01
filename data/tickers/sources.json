@@ -25,7 +25,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "CMLD",
@@ -47,7 +50,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "OMLD",
@@ -69,7 +75,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "BNAT",
@@ -91,7 +100,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "ROBU",
@@ -113,7 +125,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "NYKC",
@@ -135,7 +150,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "LDRC",
@@ -157,7 +175,10 @@
    "currency": "USD",
    "frequency": "monthly (average of daily)",
    "retrieved": "2026-11-29",
-   "transform": "parsed from PDF text, no changes; each October report supplies 12 months"
+   "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "ICO publisher page did not list any monthly report PDFs"
   },
   {
    "symbol": "WBARA",
@@ -172,8 +193,10 @@
    "unit": "USD per kg",
    "currency": "USD",
    "frequency": "monthly",
-   "retrieved": "2026-11-29",
-   "transform": "sheet 'Monthly Prices', column 'Coffee, Arabica'; file updated 2026-11-03"
+   "retrieved": "2026-12-01",
+   "transform": "sheet 'Monthly Prices', column 'Coffee, Arabica'; file updated 2026-11-03",
+   "last_checked": "2026-12-01",
+   "status": "current"
   },
   {
    "symbol": "WBROB",
@@ -188,8 +211,10 @@
    "unit": "USD per kg",
    "currency": "USD",
    "frequency": "monthly",
-   "retrieved": "2026-11-29",
-   "transform": "sheet 'Monthly Prices', column 'Coffee, Robusta'"
+   "retrieved": "2026-12-01",
+   "transform": "sheet 'Monthly Prices', column 'Coffee, Robusta'",
+   "last_checked": "2026-12-01",
+   "status": "current"
   },
   {
    "symbol": "COL",
@@ -204,8 +229,10 @@
    "unit": "Colombian pesos per 125 kg carga of dry parchment coffee",
    "currency": "COP",
    "frequency": "monthly average",
-   "retrieved": "2026-11-29",
-   "transform": "sheet '2. Precio Interno Mensual', unchanged"
+   "retrieved": "2026-12-01",
+   "transform": "sheet '2. Precio Interno Mensual', unchanged",
+   "last_checked": "2026-12-01",
+   "status": "current"
   },
   {
    "symbol": "COLX",
@@ -220,8 +247,10 @@
    "unit": "US cents per lb (453.6 g) Excelso",
    "currency": "USD",
    "frequency": "monthly average",
-   "retrieved": "2026-11-29",
-   "transform": "sheet '3. Precio Ex_Dock Mensual', unchanged"
+   "retrieved": "2026-12-01",
+   "transform": "sheet '3. Precio Ex_Dock Mensual', unchanged",
+   "last_checked": "2026-12-01",
+   "status": "current"
   },
   {
    "symbol": "BRA-A",
@@ -238,7 +267,10 @@
    "frequency": "monthly mean of published daily values (computed by us)",
    "companion_file": "BRA-AUSD.csv (US$ per 60 kg bag, same method)",
    "retrieved": "2026-11-29",
-   "transform": "arithmetic mean of all daily 'À vista R$' values in each calendar month; trading-day counts in coverage.json"
+   "transform": "arithmetic mean of all daily 'À vista R$' values in each calendar month; trading-day counts in coverage.json",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "Workbook corruption: seen[2] == 4"
   },
   {
    "symbol": "BRA-R",
@@ -255,7 +287,10 @@
    "frequency": "monthly mean of published daily values (computed by us)",
    "companion_file": "BRA-RUSD.csv (US$ per 60 kg bag, same method)",
    "retrieved": "2026-11-29",
-   "transform": "arithmetic mean of daily 'À vista R$' values per calendar month"
+   "transform": "arithmetic mean of daily 'À vista R$' values per calendar month",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "Workbook corruption: seen[2] == 4"
   },
   {
    "symbol": "USRT",
@@ -271,7 +306,10 @@
    "currency": "USD",
    "frequency": "monthly",
    "retrieved": "2026-11-29",
-   "transform": "unchanged; 2025-10 not published by BLS (left as a gap, not filled)"
+   "transform": "unchanged; 2025-10 not published by BLS (left as a gap, not filled)",
+   "last_checked": "2026-12-01",
+   "status": "stale",
+   "error": "HTTP Error 403: Forbidden"
   }
  ],
  "regions_without_5yr_series": [
