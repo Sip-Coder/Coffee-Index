@@ -4,6 +4,7 @@ const { chromium, devices } = require('playwright');
 
 const base = process.argv[2];
 const output = process.argv[3];
+const comparisonBase = process.argv[4];
 
 async function ready(target) {
   await target.getByRole('heading', { name: 'Coffee Tickers', exact: true }).waitFor();
@@ -16,6 +17,30 @@ async function checkWidth(target, expected) {
   assert.equal(scrollWidth, expected);
 }
 
+async function captureFreshness(page, url, phase, width) {
+  await page.goto(url);
+  await ready(page);
+  await checkWidth(page, width);
+  for (const [subject, boardId, symbol] of [
+    ['city', 'city-board', 'BHM'],
+    ['usrt', 'ticker-board', 'USRT'],
+  ]) {
+    const board = page.locator(`#${boardId}`);
+    const row = board.locator(`[data-board-symbol="${symbol}"]`);
+    await row.getByRole('button').click();
+    const subjectElement = subject === 'city' ? page.locator('#city-board-detail') : row;
+    await subjectElement.evaluate((element) => {
+      window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 16, behavior: 'instant' });
+    });
+    const bounds = await subjectElement.boundingBox();
+    assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= page.viewportSize().height, `${symbol} must fit in the captured frame`);
+    const rowBounds = await row.boundingBox();
+    assert.ok(rowBounds.y >= 0 && rowBounds.y + rowBounds.height <= page.viewportSize().height,
+      `${symbol} row must fit in the captured frame`);
+    await page.screenshot({ path: `${output}/stale-${phase}-${subject}-${width}.png` });
+  }
+}
+
 async function checkCitySort(target, width, screenshots) {
   const board = target.getByRole('region', { name: 'City cafe prices' });
   const select = board.getByRole('combobox', { name: 'Sort cities' });
@@ -23,6 +48,14 @@ async function checkCitySort(target, width, screenshots) {
   assert.match(description, /espresso price \(\$\/cup\)/);
   const size = await select.boundingBox();
   assert.ok(size.width >= 44 && size.height >= 44, 'The sort control must be at least 44 × 44 CSS pixels');
+  const hasOverlappingText = await board.locator('[data-board-symbol]').evaluateAll((rows) =>
+    rows.some((row) => {
+      const town = row.querySelector('.tickers__label');
+      const range = document.createRange();
+      range.selectNodeContents(town);
+      return range.getBoundingClientRect().right > row.querySelector('.tickers__quote').getBoundingClientRect().left;
+    }));
+  assert.equal(hasOverlappingText, false, 'Town names must fit beside their quotes');
 
   const readRows = () => board.locator('[data-board-symbol]').evaluateAll((rows) =>
     rows.map((row) => {
@@ -109,6 +142,13 @@ async function capture() {
     await checkWidth(frame, 320);
     await shopDirectory.evaluate((element) => element.scrollIntoView());
     await embedded.screenshot({ path: `${output}/coffee-tickers-iframe-320.png` });
+    if (comparisonBase) {
+      for (const [page, width, height] of [[phone, 390, 1200], [desktop, 1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        await captureFreshness(page, comparisonBase, 'before', width);
+        await captureFreshness(page, base, 'after', width);
+      }
+    }
   } finally {
     await browser.close();
   }

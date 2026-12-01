@@ -41,7 +41,7 @@ class Links(HTMLParser):
 
 def official_url(url, hosts):
     parts = urlsplit(url)
-    return parts.scheme == "https" and parts.hostname in hosts and not parts.username
+    return parts.scheme == "https" and parts.hostname in hosts and parts.username is None
 
 
 def download(url, hosts):
@@ -63,6 +63,9 @@ def publisher_links(landing, hosts):
     parser.feed(page)
     for href in parser.hrefs:
         url = urljoin(landing, href)
+        parts = urlsplit(url)
+        if parts.scheme == "http" and parts.hostname in ICO_HOSTS:
+            url = parts._replace(scheme="https").geturl()
         if official_url(url, hosts):
             yield url
 
@@ -155,8 +158,6 @@ def fetch_ico(sources, latest, as_of):
             raise ValueError(f"Unexpected metadata unit for {symbol}")
     source = sources["ICOX"]
     published = {month: url for url in publisher_links(source["landing"], ICO_HOSTS) if (month := report_month(url))}
-    if not published:
-        raise ValueError("ICO publisher page did not list any monthly report PDFs")
     rows = {symbol: {} for symbol in ICO_SYMBOLS}
     citations = {symbol: [] for symbol in ICO_SYMBOLS}
     ico_row_source = {}

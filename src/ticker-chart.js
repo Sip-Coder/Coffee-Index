@@ -105,6 +105,7 @@ export function createPriceChart(container, initialTicker) {
       <span data-secondary-legend></span>
       <span data-observed-legend hidden>Observed shop medians</span>
     </div>
+    <p class="ticker-chart__history-note" data-history-note hidden>History uses BLS through <time></time></p>
     <div class="ticker-chart__plot" role="group" tabindex="0"></div>
     <p class="ticker-chart__notice" hidden></p>
   `;
@@ -123,6 +124,8 @@ export function createPriceChart(container, initialTicker) {
   const seriesLegend = container.querySelector("[data-series-legend]");
   const secondaryLegend = container.querySelector("[data-secondary-legend]");
   const observedLegend = container.querySelector("[data-observed-legend]");
+  const historyNote = container.querySelector("[data-history-note]");
+  const historyDate = historyNote.querySelector("time");
   const plot = container.querySelector(".ticker-chart__plot");
   const notice = container.querySelector(".ticker-chart__notice");
   const svg = svgElement("svg", { "aria-hidden": "true", focusable: "false" });
@@ -333,6 +336,10 @@ export function createPriceChart(container, initialTicker) {
 
   function update(nextTicker) {
     ticker = nextTicker;
+    const historyMonth = ticker.staleBlsHistoryThrough;
+    historyNote.hidden = !historyMonth;
+    historyDate.dateTime = historyMonth ?? "";
+    historyDate.textContent = historyMonth ? formatTickerMonth(historyMonth) : "";
     setRange(range);
   }
 

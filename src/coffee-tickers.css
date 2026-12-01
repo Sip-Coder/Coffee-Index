@@ -547,6 +547,9 @@
 
 .tickers__city-board tbody tr { background: var(--ticker-inset); }
 
+.tickers__detail-head .tickers__menu-date { margin-top: 5px; }
+.tickers__menu-date time { white-space: nowrap; }
+
 .tickers__drip-quote,
 .tickers__low-sample {
   display: block;
@@ -657,6 +660,7 @@
 
   .tickers__board tbody tr > :first-child { padding-left: 0; }
   .tickers__quote { text-align: right; }
+  .tickers__quote .tickers__menu-date time { display: block; }
   .tickers__moves { display: flex; flex-wrap: wrap; gap: 2px 8px; }
   .tickers__move { font-size: max(.75rem, .9em); }
   .tickers__mobile-label { position: static; clip-path: none; }

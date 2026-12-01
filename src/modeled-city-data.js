@@ -4,6 +4,7 @@ import shopsDownload from "../data/city-shops/shops.csv?url&no-inline";
 import summaryDownload from "../data/city-shops/city-summary.csv?url&no-inline";
 import methodologyDownload from "../data/city-shops/README.md?url&no-inline";
 import { boardTickers } from "./ticker-data.js";
+import { isMenuStale, monthNumber } from "./freshness.js";
 
 export const cityShopDownloads = {
   shops: shopsDownload,
@@ -24,7 +25,6 @@ const californiaSymbols = { "Los Angeles": "LAX", "San Francisco": "SFO" };
 
 const retail = boardTickers.find(({ symbol }) => symbol === "USRT");
 const retailValues = new Map(retail.points.map(({ date, value }) => [date, value]));
-const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
 const monthDate = (month) => `${Math.floor(month / 12)}-${String(month % 12 + 1).padStart(2, "0")}`;
 const cityKey = ({ city, state }) => `${city}, ${state}`;
 
@@ -137,12 +137,16 @@ export const modeledCityTickers = parseCsv(summaryCsv).map((summary) => {
     allShopSources,
     lowSample: shopCount < 5,
     snapshotDate,
-    proxyAnchorDate: proxy?.date,
+    staleBlsHistoryThrough: retail.stale ? proxy?.date : undefined,
     missingMonths: factors.filter(({ factor }) => factor === null).map(({ date }) => date),
-    stale: retail.stale,
-    lastChecked: retail.lastChecked,
+    stale: isMenuStale(snapshotDate),
   };
 });
+
+export const lastCityMenuCollection = modeledCityTickers.reduce(
+  (date, { snapshotDate }) => snapshotDate > date ? snapshotDate : date,
+  "",
+);
 
 export const modeledCitySources = [
   {

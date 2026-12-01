@@ -146,6 +146,12 @@
   background: var(--crema);
 }
 
+.ticker-chart .ticker-chart__history-note {
+  margin: 0 0 0.55rem;
+  color: var(--ticker-muted);
+  font-size: 0.83em;
+}
+
 .ticker-chart__plot {
   min-width: 0;
   padding: 0.4rem 0.5rem 0;
