@@ -16,6 +16,58 @@ async function checkWidth(target, expected) {
   assert.equal(scrollWidth, expected);
 }
 
+async function checkCitySort(target, width, screenshots) {
+  const board = target.getByRole('region', { name: 'City cafe prices' });
+  const select = board.getByRole('combobox', { name: 'Sort cities' });
+  const description = await board.locator('#city-sort-description').textContent();
+  assert.match(description, /espresso price \(\$\/cup\)/);
+  const size = await select.boundingBox();
+  assert.ok(size.width >= 44 && size.height >= 44, 'The sort control must be at least 44 × 44 CSS pixels');
+
+  const readRows = () => board.locator('[data-board-symbol]').evaluateAll((rows) =>
+    rows.map((row) => {
+      const text = row.querySelector('.tickers__number').textContent;
+      return {
+        symbol: row.dataset.boardSymbol,
+        town: row.querySelector('.tickers__label').textContent,
+        price: text === '—' ? null : Number(text.replaceAll(',', '')),
+        lowSample: Boolean(row.querySelector('.tickers__low-sample')),
+        selected: row.querySelector('.tickers__pick').getAttribute('aria-pressed'),
+      };
+    }));
+  assert.equal(await select.inputValue(), 'default');
+  const original = await readRows();
+  assert.ok(original.some(({ lowSample }) => lowSample), 'Expected low-sample cities in the preview');
+  const byTown = (a, b) => a.town.localeCompare(b.town, 'en-US');
+  const byPrice = (a, b, direction) => {
+    if (a.price === null || b.price === null) {
+      return Number(a.price === null) - Number(b.price === null) || byTown(a, b);
+    }
+    return direction * (a.price - b.price) || byTown(a, b);
+  };
+  for (const [order, compare, header, state] of [
+    ['az', byTown, 'Town', 'ascending'],
+    ['high', (a, b) => byPrice(a, b, -1), 'Espresso price', 'descending'],
+    ['low', (a, b) => byPrice(a, b, 1), 'Espresso price', 'ascending'],
+  ]) {
+    // Native select navigation should change the order and keep keyboard focus.
+    await select.press('ArrowDown');
+    assert.equal(await select.inputValue(), order);
+    assert.equal(await select.evaluate((element) => element === document.activeElement), true);
+    assert.deepEqual(await readRows(), [...original].sort(compare));
+    assert.equal(await board.getByRole('columnheader', { name: header, exact: true }).getAttribute('aria-sort'), state);
+    assert.equal(await board.locator('[aria-sort]').count(), 1);
+    await checkWidth(target, width);
+    if (screenshots) {
+      await board.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+      await target.screenshot({ path: `${screenshots}/city-sort-${order}-${width}.png` });
+    }
+  }
+  await select.selectOption('default');
+  assert.deepEqual(await readRows(), original);
+  assert.equal(await board.locator('[aria-sort]').count(), 0);
+}
+
 async function capture() {
   await mkdir(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.PREVIEW_CHROMIUM });
@@ -25,6 +77,7 @@ async function capture() {
     await ready(desktop);
     await checkWidth(desktop, 1440);
     await desktop.screenshot({ path: `${output}/coffee-tickers-desktop-1440.png` });
+    await checkCitySort(desktop, 1440, output);
 
     const phone = await browser.newPage({ ...devices['Pixel 7'], viewport: { width: 390, height: 1360 },
       deviceScaleFactor: 1, reducedMotion: 'reduce' });
@@ -33,6 +86,13 @@ async function capture() {
     await checkWidth(phone, 390);
     await phone.locator('#modeled-cities').evaluate((element) => element.scrollIntoView());
     await phone.screenshot({ path: `${output}/coffee-tickers-phone-390.png` });
+    await checkCitySort(phone, 390, output);
+
+    const tablet = await browser.newPage({ viewport: { width: 768, height: 1160 }, hasTouch: true,
+      deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    await tablet.goto(base);
+    await ready(tablet);
+    await checkCitySort(tablet, 768, output);
 
     const embedded = await browser.newPage({ viewport: { width: 320, height: 1320 }, reducedMotion: 'reduce' });
     await embedded.setContent('<body style="margin:0"><iframe sandbox="allow-scripts allow-same-origin" title="Coffee Index" style="display:block;width:320px;height:1320px;border:0"></iframe></body>');
@@ -40,6 +100,7 @@ async function capture() {
     const frame = embedded.frameLocator('iframe');
     await ready(frame);
     await checkWidth(frame, 320);
+    await checkCitySort(frame, 320);
     await frame.locator('.tickers__tape [data-symbol="USRT"]').click();
     await frame.getByText('No reported price for Oct 2025.').waitFor();
     const shopDirectory = frame.getByRole('region', { name: 'City shop menus' });
