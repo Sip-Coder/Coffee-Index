@@ -48,6 +48,14 @@ async function checkCitySort(target, width, screenshots) {
   assert.match(description, /espresso price \(\$\/cup\)/);
   const size = await select.boundingBox();
   assert.ok(size.width >= 44 && size.height >= 44, 'The sort control must be at least 44 × 44 CSS pixels');
+  const hasOverlappingText = await board.locator('[data-board-symbol]').evaluateAll((rows) =>
+    rows.some((row) => {
+      const town = row.querySelector('.tickers__label');
+      const range = document.createRange();
+      range.selectNodeContents(town);
+      return range.getBoundingClientRect().right > row.querySelector('.tickers__quote').getBoundingClientRect().left;
+    }));
+  assert.equal(hasOverlappingText, false, 'Town names must fit beside their quotes');
 
   const readRows = () => board.locator('[data-board-symbol]').evaluateAll((rows) =>
     rows.map((row) => {
