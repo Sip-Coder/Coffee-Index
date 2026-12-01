@@ -83,7 +83,7 @@ class PublisherRepairs(unittest.TestCase):
              patch.object(cepea, "download", return_value=payload) as download:
             result = cepea.fetch_bls(sources, {"USRT": "2026-09"}, date(2026, 12, 1))
         download.assert_called_once_with(
-            url, user_agent="Coffee-Index/1.0 (+https://github.com/Sip-Coder/Coffee-Index; coffee@example.test)"
+            url, user_agent="Coffee-Index/1.0 research contact coffee@example.test"
         )
         self.assertEqual(result["observations"], {"USRT": {"2026-10": 9.249}})
 

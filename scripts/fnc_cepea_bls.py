@@ -386,7 +386,7 @@ def fetch_bls(sources, latest, as_of):
     if not re.fullmatch(r"[^@\s]+@[^@\s]+", contact):
         raise ValueError("BLS_CONTACT_EMAIL must contain one contact email address")
     url = sources["USRT"]["urls"][0].split()[0]
-    user_agent = f"Coffee-Index/1.0 (+https://github.com/Sip-Coder/Coffee-Index; {contact})"
+    user_agent = f"Coffee-Index/1.0 research contact {contact}"
     observations = parse_bls_food(download(url, user_agent=user_agent))
     require_history("USRT", observations, latest.get("USRT"))
     return {"observations": {"USRT": new_months(observations, latest.get("USRT"), as_of)}}
