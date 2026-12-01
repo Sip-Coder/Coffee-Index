@@ -15,6 +15,19 @@ import {
 const featuredSymbols = ["ICOX", "ROBU", "USRT", "BRA-A", "NYKC"];
 const observed = [...boardTickers, ...exchangeTickers];
 const retail = boardTickers.find(({ symbol }) => symbol === "USRT");
+const compareCities = (first, second) =>
+  first.name.localeCompare(second.name, "en-US") || first.state.localeCompare(second.state, "en-US");
+
+// Use the sourced, cent-rounded menu median shown in the row.
+const headlinePrice = (ticker) => ticker.latestDisplayValue ?? ticker.latest.value;
+
+function compareCityPrices(first, second, descending) {
+  const a = headlinePrice(first);
+  const b = headlinePrice(second);
+  if (!Number.isFinite(a)) return Number.isFinite(b) ? 1 : compareCities(first, second);
+  if (!Number.isFinite(b)) return -1;
+  return (descending ? b - a : a - b) || compareCities(first, second);
+}
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -67,7 +80,7 @@ function tickerRow(ticker, detailId) {
         </button>
       </th>
       <td role="cell" class="tickers__quote">
-        <strong class="tickers__number">${formatValue(ticker.latestDisplayValue ?? ticker.latest.value, ticker)}</strong>
+        <strong class="tickers__number">${formatValue(headlinePrice(ticker), ticker)}</strong>
         <span class="tickers__meta">${ticker.modeled ? "Espresso · " : ""}${escapeHtml(ticker.unit)}</span>
         ${ticker.modeled ? `<span class="tickers__drip-quote">Drip ${formatValue(ticker.secondary.latestDisplayValue, ticker)} ${escapeHtml(ticker.unit)}</span>` : ""}
         <time class="tickers__meta" datetime="${ticker.latest.date}">${formatMonth(ticker.latest.date)}</time>
@@ -101,8 +114,7 @@ function sourceItem(source) {
 }
 
 function renderCitySources() {
-  const cities = [...modeledCityTickers].sort((first, second) =>
-    first.name.localeCompare(second.name, "en-US") || first.state.localeCompare(second.state, "en-US"));
+  const cities = [...modeledCityTickers].sort(compareCities);
 
   return `
     <section class="tickers__city-sources" aria-labelledby="city-shop-sources-title">
@@ -118,6 +130,21 @@ function renderCitySources() {
         `).join("")}
       </ul>
     </section>
+  `;
+}
+
+function renderCitySort() {
+  return `
+    <div class="tickers__city-sort">
+      <label for="city-sort">Sort cities</label>
+      <select id="city-sort" aria-controls="city-board-rows" aria-describedby="city-sort-description">
+        <option value="default">Default order</option>
+        <option value="az">Town name (A–Z)</option>
+        <option value="high">Price high to low</option>
+        <option value="low">Price low to high</option>
+      </select>
+      <p class="tickers__meta" id="city-sort-description">Price uses the displayed espresso price ($/cup).</p>
+    </div>
   `;
 }
 
@@ -144,17 +171,20 @@ function renderTerminal(id, title, rows, exchange = []) {
       </section>
 
       <section class="tickers__panel tickers__board${city ? " tickers__city-board" : ""}" id="${id}" aria-labelledby="${id}-title">
-        <div class="tickers__board-head"><h3 id="${id}-title">${title}</h3></div>
+        <div class="tickers__board-head">
+          <h3 id="${id}-title">${title}</h3>
+          ${city ? renderCitySort() : ""}
+        </div>
         <table role="table" aria-labelledby="${id}-title">
           <thead role="rowgroup">
             <tr role="row">
-              <th scope="col" role="columnheader">Symbol</th>
-              <th scope="col" role="columnheader">Latest</th>
+              <th scope="col" role="columnheader">${city ? "Town" : "Symbol"}</th>
+              <th scope="col" role="columnheader">${city ? "Espresso price" : "Latest"}</th>
               ${city ? "" : '<th scope="col" role="columnheader">5Y change</th>'}
               <th scope="col" role="columnheader">${city ? "Modeled trend" : "Trend"}</th>
             </tr>
           </thead>
-          <tbody role="rowgroup">${rows.map((ticker) => tickerRow(ticker, detailId)).join("")}</tbody>
+          <tbody role="rowgroup"${city ? ' id="city-board-rows"' : ""}>${rows.map((ticker) => tickerRow(ticker, detailId)).join("")}</tbody>
           ${exchange.length ? `<tbody role="rowgroup" aria-label="Exchange futures references">
             <tr class="tickers__exchange" role="row"><th role="rowheader" scope="rowgroup" colspan="4">Exchange</th></tr>
             ${exchange.map((ticker) => tickerRow(ticker, detailId)).join("")}
@@ -267,6 +297,49 @@ export function mountCoffeeTickers(root) {
 
   connectTerminal(root.querySelector('[data-terminal="ticker-board"]'), observed, root.querySelector(".tickers__tape"));
   connectTerminal(root.querySelector('[data-terminal="city-board"]'), modeledCityTickers);
+  connectCitySort(root.querySelector("#city-board"));
+}
+
+function connectCitySort(board) {
+  const control = board.querySelector("#city-sort");
+  const body = board.querySelector("#city-board-rows");
+  const [townHeader, priceHeader] = board.querySelectorAll("thead th");
+  const rows = new Map([...body.rows].map((row) => [row.dataset.boardSymbol, row]));
+
+  function reorder(order) {
+    const cities = [...modeledCityTickers];
+    if (order === "az") cities.sort(compareCities);
+    if (order === "high" || order === "low") {
+      cities.sort((first, second) => compareCityPrices(first, second, order === "high"));
+    }
+
+    // Keep the existing rows, sparklines and selected chart.
+    body.append(...cities.map(({ symbol }) => rows.get(symbol)));
+    townHeader.removeAttribute("aria-sort");
+    priceHeader.removeAttribute("aria-sort");
+    if (order === "az") townHeader.setAttribute("aria-sort", "ascending");
+    if (order === "high") priceHeader.setAttribute("aria-sort", "descending");
+    if (order === "low") priceHeader.setAttribute("aria-sort", "ascending");
+  }
+
+  const initial = new URLSearchParams(location.search).get("sort");
+  if (["az", "high", "low"].includes(initial)) {
+    control.value = initial;
+    reorder(initial);
+  }
+
+  control.addEventListener("change", () => {
+    reorder(control.value);
+    const url = new URL(location.href);
+    if (control.value === "default") url.searchParams.delete("sort");
+    else url.searchParams.set("sort", control.value);
+    try {
+      history.replaceState(history.state, "", url);
+    } catch (error) {
+      // An embedded document may be unable to change its URL.
+      if (error.name !== "SecurityError") throw error;
+    }
+  });
 }
 
 function connectTerminal(terminal, tickers, tape) {
