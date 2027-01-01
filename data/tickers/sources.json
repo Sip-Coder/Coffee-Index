@@ -1,7 +1,7 @@
 {
  "window": [
   "2021-10",
-  "2026-10"
+  "2026-11"
  ],
  "retrieved": "2026-11-29",
  "series": [
@@ -19,17 +19,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "CMLD",
@@ -45,17 +45,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "OMLD",
@@ -71,17 +71,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "BNAT",
@@ -97,17 +97,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "ROBU",
@@ -123,17 +123,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "NYKC",
@@ -149,17 +149,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "LDRC",
@@ -175,17 +175,17 @@
     "https://ico.org/documents/cy2023-24/cmr-1023-e.pdf (rows 2022-11..2023-10)",
     "https://ico.org/documents/cy2024-25/cmr-1024-e.pdf (rows 2023-11..2024-10)",
     "https://ico.org/documents/cy2025-26/cmr-1025-e.pdf (rows 2024-11..2025-10)",
-    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)"
+    "https://ico.org/documents/cy2026-27/cmr-1026-e.pdf (rows 2025-11..2026-10)",
+    "https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf (rows 2026-11)"
    ],
    "landing": "https://ico.org/resources/coffee-market-report-statistics-section/",
    "unit": "US cents per lb",
    "currency": "USD",
    "frequency": "monthly (average of daily)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "parsed from PDF text, no changes; each October report supplies 12 months",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "ICO publisher page did not list any monthly report PDFs"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "WBARA",
@@ -201,9 +201,9 @@
    "unit": "USD per kg",
    "currency": "USD",
    "frequency": "monthly",
-   "retrieved": "2026-12-01",
+   "retrieved": "2027-01-01",
    "transform": "sheet 'Monthly Prices', column 'Coffee, Arabica'; file updated 2026-11-03",
-   "last_checked": "2026-12-01",
+   "last_checked": "2027-01-01",
    "status": "current"
   },
   {
@@ -220,9 +220,9 @@
    "unit": "USD per kg",
    "currency": "USD",
    "frequency": "monthly",
-   "retrieved": "2026-12-01",
+   "retrieved": "2027-01-01",
    "transform": "sheet 'Monthly Prices', column 'Coffee, Robusta'",
-   "last_checked": "2026-12-01",
+   "last_checked": "2027-01-01",
    "status": "current"
   },
   {
@@ -233,15 +233,16 @@
    "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
    "expected_lag_months": 2,
    "urls": [
-    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx",
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Diciembre-2026.xlsx"
    ],
    "landing": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
    "unit": "Colombian pesos per 125 kg carga of dry parchment coffee",
    "currency": "COP",
    "frequency": "monthly average",
-   "retrieved": "2026-12-01",
+   "retrieved": "2027-01-01",
    "transform": "sheet '2. Precio Interno Mensual', unchanged",
-   "last_checked": "2026-12-01",
+   "last_checked": "2027-01-01",
    "status": "current"
   },
   {
@@ -252,15 +253,16 @@
    "publisher": "Federación Nacional de Cafeteros de Colombia (FNC)",
    "expected_lag_months": 2,
    "urls": [
-    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx"
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Noviembre-2026-1.xlsx",
+    "https://federaciondecafeteros.org/wp-content/uploads/2026/09/Precios-area-y-produccion-de-cafe-Diciembre-2026.xlsx"
    ],
    "landing": "https://federaciondecafeteros.org/wp/estadisticas-cafeteras/",
    "unit": "US cents per lb (453.6 g) Excelso",
    "currency": "USD",
    "frequency": "monthly average",
-   "retrieved": "2026-12-01",
+   "retrieved": "2027-01-01",
    "transform": "sheet '3. Precio Ex_Dock Mensual', unchanged",
-   "last_checked": "2026-12-01",
+   "last_checked": "2027-01-01",
    "status": "current"
   },
   {
@@ -271,18 +273,18 @@
    "publisher": "CEPEA/ESALQ, University of São Paulo",
    "expected_lag_months": 1,
    "urls": [
-    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=23"
+    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=23",
+    "https://cepea.org.br/br/indicador/series/cafe.aspx?id=23"
    ],
    "landing": "https://www.cepea.org.br/br/indicador/cafe.aspx",
    "unit": "BRL per 60 kg bag",
    "currency": "BRL",
    "frequency": "monthly mean of published daily values (computed by us)",
    "companion_file": "BRA-AUSD.csv (US$ per 60 kg bag, same method)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "arithmetic mean of all daily 'À vista R$' values in each calendar month; trading-day counts in coverage.json",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "Workbook corruption: seen[2] == 4"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "BRA-R",
@@ -292,18 +294,18 @@
    "publisher": "CEPEA/ESALQ, University of São Paulo",
    "expected_lag_months": 1,
    "urls": [
-    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=24"
+    "https://www.cepea.org.br/br/indicador/series/cafe.aspx?id=24",
+    "https://cepea.org.br/br/indicador/series/cafe.aspx?id=24"
    ],
    "landing": "https://www.cepea.org.br/br/indicador/cafe.aspx",
    "unit": "BRL per 60 kg bag",
    "currency": "BRL",
    "frequency": "monthly mean of published daily values (computed by us)",
    "companion_file": "BRA-RUSD.csv (US$ per 60 kg bag, same method)",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "arithmetic mean of daily 'À vista R$' values per calendar month",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "Workbook corruption: seen[2] == 4"
+   "last_checked": "2027-01-01",
+   "status": "current"
   },
   {
    "symbol": "USRT",
@@ -319,11 +321,10 @@
    "unit": "USD per lb (453.6 g)",
    "currency": "USD",
    "frequency": "monthly",
-   "retrieved": "2026-11-29",
+   "retrieved": "2027-01-01",
    "transform": "unchanged; 2025-10 not published by BLS (left as a gap, not filled)",
-   "last_checked": "2026-12-01",
-   "status": "stale",
-   "error": "HTTP Error 403: Forbidden"
+   "last_checked": "2027-01-01",
+   "status": "current"
   }
  ],
  "regions_without_5yr_series": [
